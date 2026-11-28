@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ErvoChat – Chat without internet</title>
+<style>
+:root{--bg:#f3f8fe;--card:#fff;--ink:#0b1220;--mut:#586a80;--acc:#1b7fe0;--acc2:#0b5fd6;--line:#d9e4f1;--glow:rgba(27,127,224,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0e14;--card:#141a22;--ink:#e8eef5;--mut:#8a98a9;--acc:#2d9cff;--acc2:#0b5fd6;--line:#202b38;--glow:rgba(45,156,255,.25)}}
+:root[data-theme="dark"]{--bg:#0a0e14;--card:#141a22;--ink:#e8eef5;--mut:#8a98a9;--acc:#2d9cff;--acc2:#0b5fd6;--line:#202b38;--glow:rgba(45,156,255,.25)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.hero{padding:44px 0 28px;display:grid;gap:34px;align-items:center}
+@media(min-width:820px){.hero{grid-template-columns:1.1fr .9fr;padding:72px 0 40px}}
+.logo{width:68px;height:68px;border-radius:20px;background:#000;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line),0 10px 40px var(--glow)}
+.brand{display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:.04em;font-size:22px}
+.brand b{color:var(--acc)}
+h1{font-size:clamp(32px,7vw,54px);line-height:1.08;margin:22px 0 14px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--acc),#7fd0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mut);font-size:18px;max-width:520px;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:16px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 10px 34px var(--glow)}
+.btn:active{transform:scale(.98)}
+.meta{color:var(--mut);font-size:13px;margin-top:12px}
+.phone{margin:0 auto;width:min(300px,100%);background:#0a0e14;border-radius:34px;padding:14px;border:1px solid var(--line);box-shadow:0 20px 70px var(--glow);color:#e8eef5}
+.ph-h{display:flex;align-items:center;gap:10px;padding:6px 6px 12px;border-bottom:1px solid #1b232e}
+.ph-h strong{font-size:15px}.ph-h small{display:block;color:#8a98a9;font-size:11px}
+.dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;display:inline-block;margin-right:5px}
+.msgs{padding:14px 2px 6px;display:flex;flex-direction:column;gap:9px}
+.b{max-width:80%;padding:9px 13px;border-radius:18px;font-size:14px}
+.b i{display:block;font-style:normal;font-size:10px;color:#8a98a9;margin-top:3px}
+.in{background:#1b232e;border-bottom-left-radius:4px}.in u{text-decoration:none;font-weight:700;font-size:12px;color:#4fc3f7;display:block}
+.out{align-self:flex-end;background:linear-gradient(135deg,#2d9cff,#0b5fd6);border-bottom-right-radius:4px}.out i{color:#ffffffb3}
+h2{font-size:clamp(24px,5vw,34px);margin:0 0 8px;letter-spacing:-.01em}
+.sec{padding:34px 0}.sub{color:var(--mut);margin:0 0 22px;max-width:620px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.card .ic{font-size:26px}.card h3{margin:10px 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}
+.steps{counter-reset:s;display:grid;gap:12px;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px 16px 62px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block}.steps span{color:var(--mut);font-size:15px}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:14px;padding:14px 18px;margin-top:16px;color:var(--mut);font-size:15px}
+.cta{text-align:center;padding:44px 0 30px}
+footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mut);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="brand">
+        <div class="logo"><svg width="38" height="38" viewBox="-30 -30 60 60" fill="none" stroke="#2d9cff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-14 14 14 0 28V-28L14-14-14 14"/></svg></div>
+        <span>ERVO<b>CHAT</b></span>
+      </div>
+      <h1>Chat with people nearby. <span>No internet needed.</span></h1>
+      <p class="lead">Messages hop from phone to phone over Bluetooth and Wi‑Fi, so your friends receive them even when they’re far away. No SIM, no data, no sign‑up.</p>
+      <a class="btn" href="ervochat.apk" download target="_blank" rel="noopener">⬇ Download APK</a>
+      <div class="meta">Free · Android 6.0 and up · No account needed</div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="ph-h"><svg width="26" height="26" viewBox="-30 -30 60 60" fill="none" stroke="#2d9cff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-14 14 14 0 28V-28L14-14-14 14"/></svg><div><strong>ErvoChat</strong><small><span class="dot"></span>3 devices nearby · BLE, Wi‑Fi</small></div></div>
+      <div class="msgs">
+        <div class="b in"><u>Aman</u>Anyone near the gate?<i>6:42 PM</i></div>
+        <div class="b out">Yes, 2 minutes away<i>6:42 PM</i></div>
+        <div class="b in"><u>Riya</u>Reached! Where are you?<i>6:43 PM · relayed, 2 hops</i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Built for places with no network</h2>
+    <p class="sub">Trips, events, hostels, remote areas, emergencies — ErvoChat keeps everyone connected.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">📡</div><h3>Works fully offline</h3><p>Uses Bluetooth, Wi‑Fi and hotspot. Your phone picks the best link automatically.</p></div>
+      <div class="card"><div class="ic">🔁</div><h3>Messages hop onward</h3><p>If A can’t reach C directly, B passes the message along — up to 7 hops.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>Private rooms</h3><p>Set a shared password. Messages are encrypted and others see only a locked message.</p></div>
+      <div class="card"><div class="ic">👤</div><h3>No number, no login</h3><p>Pick a nickname and start chatting. Nothing is uploaded anywhere.</p></div>
+      <div class="card"><div class="ic">📥</div><h3>Catch up automatically</h3><p>When a phone comes back in range, it receives the recent messages it missed.</p></div>
+      <div class="card"><div class="ic">🧹</div><h3>Panic wipe</h3><p>One tap deletes all messages, your nickname and password from the phone.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Install in 3 steps</h2>
+    <p class="sub">ErvoChat is installed directly from this page, not from the Play Store.</p>
+    <ol class="steps">
+      <li><b>Download the APK</b><span>Tap the download button and open the file when it finishes.</span></li>
+      <li><b>Allow installation</b><span>If Android asks, allow “Install unknown apps” for your browser or Files app.</span></li>
+      <li><b>Open and chat</b><span>Choose a nickname, allow Bluetooth / Nearby devices permission, and ask a friend to install it too.</span></li>
+    </ol>
+    <div class="note"><b>Play Protect warning?</b> This is normal for apps outside the Play Store. Tap <b>More details → Install anyway</b>.</div>
+    <div class="note"><b>Good to know:</b> Android 6–11 needs Location turned on for Bluetooth scanning (your location is never used or shared). On Vivo, Realme, Xiaomi and Oppo, set battery to “No restrictions” so the app keeps running. iPhone is not supported.</div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to chat without internet?</h2>
+    <p class="sub" style="margin:0 auto 22px">Install it on two phones and try it right now.</p>
+    <a class="btn" href="ervochat.apk" download target="_blank" rel="noopener">⬇ Download ErvoChat</a>
+  </section>
+</main>
+<footer>© 2026 ErvoChat · Offline mesh chat for Android</footer>
+</body>
+</html>
